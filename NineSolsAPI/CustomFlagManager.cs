@@ -312,6 +312,10 @@ public class CustomFlagManager {
         flag.CurrentValue = defaultValue;
         return (GameFlagString)CreateNewFlagBase(owner, name, flag);
     }
+    public T CreateFlag<T>(string name) where T : GameFlagBase, new() {
+        T flag = new T();
+        return (T)CreateNewFlagBase(owner, name, flag);
+    }
 }
 
 [Serializable]
