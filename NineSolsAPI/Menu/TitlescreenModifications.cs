@@ -205,14 +205,11 @@ internal class TitleScreenModList {
     private void DisplayModListForSelectedFile(UIControlButton button) {
         if (!modListLoaded)
             LoadModList();
-
-        char slotNumber_CHAR = button.name[8];
-        modList_GameObject_saveIndexLabel.GetComponent<TextMeshProUGUI>().text = ((char)(slotNumber_CHAR + 1)).ToString();
-
-        int slotNumber_INT = slotNumber_CHAR - 48;
+        var saveButton = (SaveSlotUIButton)button;
+        modList_GameObject_saveIndexLabel.GetComponent<TextMeshProUGUI>().text = saveButton.indexText.text;
         for (int i = 0; i < saveSlotCount; i++)
             foreach (var buttonoff in modButtons[i])
-                buttonoff.Value.SetActive(slotNumber_INT == i);
+                buttonoff.Value.SetActive(saveButton.index == i);
     }
 
     public void Unload() {
