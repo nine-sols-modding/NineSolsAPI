@@ -24,7 +24,7 @@ public class CustomFlagManager {
     private static readonly string String_CustomFlagManager_ConstructorInGameWarning = "CustomFlagManager instance {0} cannot be created during gameplay.";
     private static readonly string String_CustomFlagManager_ConstructorWithoutSlotsLoadedException = "Plugin instance {0} attempted to reload while save slot data is loading.";
 
-    private static readonly int saveSlotCount = (int)Traverse.Create(SaveManagerInstance).Field("saveSlotCount").GetValue();
+    internal static readonly int saveSlotCount = (int)Traverse.Create(SaveManagerInstance).Field("saveSlotCount").GetValue();
 
     private static int insertedFlagCount = 0;
     private static bool inGame = false;

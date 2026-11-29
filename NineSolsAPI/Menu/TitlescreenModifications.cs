@@ -35,9 +35,9 @@ internal class TitlescreenModifications {
         if (scene.name != "TitleScreenMenu") return;
         if (button) return;
 
-        if (!GameVersions.IsVersion(GameVersions.SpeedrunPatch)) modList.Load();
+        modList.Load();
 
-        /*
+        /*  
         group = CreateUiControlGroup();
         button = CreateOptionsButton();
         button.clickToShowGroup = group;
@@ -123,16 +123,18 @@ internal class TitleScreenModList {
     private static readonly string String_modList_GameObject_Label_Text = "Mod List";
     private static readonly string String_URLConfirm = "Open the download page of {0}?\n({1})";
     private static readonly string String_transpilerFailedWarningLabel_Text = "An error occured where the save file mod list metadata can't be read/written. Check the console for more details. Proceed at your own risk!";
+    
+    private static int saveSlotCount => CustomFlagManager.saveSlotCount;
 
     internal TitleScreenModList() {
-        for (int i = 0; i < modButtons.Length; i++)
+        for (int i = 0; i < saveSlotCount; i++)
             modButtons[i] = new Dictionary<string, GameObject>();
     }
 
     private bool modListLoaded = false;
     internal bool transpilerFailed = false;
-
-    private Dictionary<string, GameObject>[] modButtons = new Dictionary<string, GameObject>[5];
+    
+    private Dictionary<string, GameObject>[] modButtons = new Dictionary<string, GameObject>[saveSlotCount];
 
     private GameObject modList_GameObject = null!;
     private GameObject buttonClone = null!;
@@ -171,7 +173,7 @@ internal class TitleScreenModList {
         buttonClone.SetActive(false);
         buttonClone.name = "buttonClone";
 
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < saveSlotCount; i++) {
             for (int j = 0; j < saveModMetaDataList[i]?.Count; j++) {
                 ModData Moddata = saveModMetaDataList[i].ElementAt(j).Value;
 
@@ -208,7 +210,7 @@ internal class TitleScreenModList {
         modList_GameObject_saveIndexLabel.GetComponent<TextMeshProUGUI>().text = ((char)(slotNumber_CHAR + 1)).ToString();
 
         int slotNumber_INT = slotNumber_CHAR - 48;
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < saveSlotCount; i++)
             foreach (var buttonoff in modButtons[i])
                 buttonoff.Value.SetActive(slotNumber_INT == i);
     }
@@ -221,9 +223,10 @@ internal class TitleScreenModList {
         foreach (var save in modButtons)
             save.Clear();
 
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < saveSlotCount; i++) {
             string slotpath = "/MenuLogic/MainMenuLogic/Providers/StartGame SaveSlotPanel/SlotGroup/SlotGroup H/";
-            GameObject slot = GameObject.Find($"{slotpath}SaveSlotContainer_Slot{i}/SaveSlot{i}");
+            GameObject? slot = GameObject.Find($"{slotpath}SaveSlotContainer_Slot{i}/SaveSlot{i}");
+            if (slot == null) continue;
             slot.GetComponent<SaveSlotUIButton>().OnSelectedEvent.RemoveListener(DisplayModListForSelectedFile);
         }
     }
@@ -272,9 +275,10 @@ internal class TitleScreenModList {
         GameObject.Find("MenuLogic/MainMenuLogic/Providers/StartGame SaveSlotPanel/BG/Frame/UselessUI").transform.localPosition = new Vector2(-20, -215);
 
         // Adding listeners to save slot buttons to update modlist when selected
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < saveSlotCount; i++) {
             string slotpath = "/MenuLogic/MainMenuLogic/Providers/StartGame SaveSlotPanel/SlotGroup/SlotGroup H/";
-            GameObject slot = GameObject.Find($"{slotpath}SaveSlotContainer_Slot{i}/SaveSlot{i}");
+            GameObject? slot = GameObject.Find($"{slotpath}SaveSlotContainer_Slot{i}/SaveSlot{i}");
+            if (slot == null) continue;
             var slotUiButton = slot.GetComponent<SaveSlotUIButton>();
             slotUiButton.OnSelectedEvent.AddListener(DisplayModListForSelectedFile);
             slotUiButton.OnSelectedEvent.AddListener((UIControlButton) => CustomFlagManager.startGameConfirmed = false);

@@ -79,15 +79,14 @@ public class NineSolsAPICore : BaseUnityPlugin {
             harmony.PatchAll(typeof(Patches.Patches));
             harmony.PatchAll(typeof(Patches.SteamAPI));
             
-
-            if (GameVersions.IsVersion(GameVersions.SpeedrunPatch))
+            if (GameVersions.IsVersion(GameVersions.SpeedrunPatch)) {
                 harmony.PatchAll(typeof(Patches.PatchesSpeedrunpatch));
-            else
-            {
-                harmony.PatchAll(typeof(Patches.PatchesCustomFlagManager)); harmony.PatchAll(typeof(Patches.PatchesCustomFlagManager.ReadMetaInSave_TargetMethod));
-                customFlagManager = new(Instance, true, "https://github.com/nine-sols-modding/NineSolsAPI");
+                Patches.PatchesCustomFlagManager.PatchOldSaveFormat(harmony);
             }
-                
+            else
+                Patches.PatchesCustomFlagManager.PatchNewSaveFormat(harmony);
+            
+            customFlagManager = new(Instance, true, "https://github.com/nine-sols-modding/NineSolsAPI");
 
         } catch (Exception e) {
             Log.Error($"Failed to initialized modding API: {e}");
