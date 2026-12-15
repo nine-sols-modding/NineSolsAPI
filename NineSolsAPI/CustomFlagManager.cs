@@ -142,32 +142,6 @@ public class CustomFlagManager {
         Log.Debug(string.Format(String_InsertCustomFlags_End, insertedFlagCount));
     }
 
-    private static GameFlagBase CreateNewFlagBase(BaseUnityPlugin owner, string name, GameFlagBase flag) {
-        // As far as I know, there isn't a limit to how long a name/id can be.
-        string GUID = owner.Info.Metadata.GUID;
-        flag.name = name;
-        flag.SetSaveID($"{GUID}.{name}.");
-        var instanceFlags = allClassInstances[GUID]._flags;
-
-        // Mainly for plugins that are loaded with ScriptEngine. Prevents errors when reloading ingame.
-        if (instanceFlags.ContainsKey(flag.FinalSaveID))
-            return instanceFlags[flag.FinalSaveID];
-
-        if (inGame) {
-            Log.Warning(String_CreateNewFlagBase_NewFlagInGameWarning);
-            return flag;
-        }
-
-        try {
-            instanceFlags.Add(flag.FinalSaveID, flag);
-        }
-        catch (ArgumentException e) {
-            Log.Error(string.Format(String_CreateNewFlagBase_FlagCreationError, e));
-        }
-
-        return flag;
-    }
-
     internal static void DeleteSlot(int slotIndex) {
         saveModMetaDataList[slotIndex] = null!;
         slotDesyncTracker[slotIndex, (int)Desyncs.Missing].Clear();
@@ -288,33 +262,61 @@ public class CustomFlagManager {
         }
     }
 
+    public GameFlagBase CreateNewFlagBase(string name, GameFlagBase flag)
+    {
+        // As far as I know, there isn't a limit to how long a name/id can be.
+        flag.name = name;
+        flag.SetSaveID($"{guid}.{name}.");
+
+        // Mainly for plugins that are loaded with ScriptEngine. Prevents errors when reloading ingame.
+        if (_flags.ContainsKey(flag.FinalSaveID))
+            return _flags[flag.FinalSaveID];
+
+        if (inGame)
+        {
+            Log.Warning(String_CreateNewFlagBase_NewFlagInGameWarning);
+            return flag;
+        }
+
+        try
+        {
+            _flags.Add(flag.FinalSaveID, flag);
+        }
+        catch (ArgumentException e)
+        {
+            Log.Error(string.Format(String_CreateNewFlagBase_FlagCreationError, e));
+        }
+
+        return flag;
+    }
+
     public ScriptableDataBool CreateScriptableDataBool(string name, bool defaultValue = false) {
         ScriptableDataBool flag = new ScriptableDataBool();
         flag.field = new FlagFieldBool();
         flag.CurrentValue = defaultValue;
-        return (ScriptableDataBool)CreateNewFlagBase(owner, name, flag);
+        return (ScriptableDataBool)CreateNewFlagBase(name, flag);
     }
     public GameFlagInt CreateGameFlagInt(string name, int defaultValue = 0) {
         GameFlagInt flag = new GameFlagInt();
         flag.field = new FlagFieldInt();
         flag.CurrentValue = defaultValue;
-        return (GameFlagInt)CreateNewFlagBase(owner, name, flag);
+        return (GameFlagInt)CreateNewFlagBase(name, flag);
     }
     public ScriptableDataFloat CreateScriptableDataFloat(string name, float defaultValue = 0f) {
         ScriptableDataFloat flag = new ScriptableDataFloat();
         flag.field = new FlagFieldFloat();
         flag.CurrentValue = defaultValue;
-        return (ScriptableDataFloat)CreateNewFlagBase(owner, name, flag);
+        return (ScriptableDataFloat)CreateNewFlagBase(name, flag);
     }
     public GameFlagString CreateGameFlagString(string name, string defaultValue = "") {
         GameFlagString flag = new GameFlagString();
         flag.field = new FlagFieldString();
         flag.CurrentValue = defaultValue;
-        return (GameFlagString)CreateNewFlagBase(owner, name, flag);
+        return (GameFlagString)CreateNewFlagBase(name, flag);
     }
     public T CreateFlag<T>(string name) where T : GameFlagBase, new() {
         T flag = new T();
-        return (T)CreateNewFlagBase(owner, name, flag);
+        return (T)CreateNewFlagBase(name, flag);
     }
 }
 
