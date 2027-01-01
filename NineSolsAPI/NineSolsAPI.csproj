@@ -91,6 +91,6 @@
 
     <Target Name="PackageMod" AfterTargets="Publish">
         <Copy SourceFiles="$(TargetPath)" DestinationFolder="../thunderstore/build/dll" SkipUnchangedFiles="true" />
-        <Exec Command="tcli build --config-path ../thunderstore/thunderstore.toml" />
+        <Exec Command="tcli build --config-path ../thunderstore/thunderstore.toml --package-version $(Version)" />
     </Target>
 </Project>

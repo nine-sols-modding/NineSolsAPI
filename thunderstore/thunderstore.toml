@@ -4,7 +4,6 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "ninesolsmodding"
 name = "NineSolsAPI"
-versionNumber = "1.4.0"
 description = "Modding API for Nine Sols"
 websiteUrl = "https://github.com/nine-sols-modding/NineSolsAPI"
 containsNsfwContent = false
