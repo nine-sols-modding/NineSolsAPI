@@ -19,7 +19,7 @@ public class Patches {
         if (Application.buildGUID == GameVersions.SpeedrunPatch) {
             return;
         }
-        
+
         RuntimeInitHandler.LoadCore();
         SceneManager.LoadScene(__instance.NextScene);
     }

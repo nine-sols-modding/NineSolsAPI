@@ -12,7 +12,7 @@ namespace NineSolsAPI;
 [PublicAPI]
 public class CustomFlagManager {
     // STATIC
-    
+
     private static SaveManager SaveManagerInstance => SaveManager.Instance;
 
     private static readonly string String_InsertCustomFlags_Begin = "Inserting flags...";
@@ -35,13 +35,13 @@ public class CustomFlagManager {
     internal static Dictionary<string, CustomFlagManager> allClassInstances = new();
 
     internal static HashSet<string>[,] slotDesyncTracker = new HashSet<string>[saveSlotCount, 3];
-    
+
     internal enum Desyncs {
         Missing,
         DifferentVersion,
         New
     }
-    
+
     static CustomFlagManager() {
         for (int i = 0; i < saveSlotCount; i++)
             for (int j = 0; j < slotDesyncTracker.GetLength(1); j++)
@@ -80,7 +80,7 @@ public class CustomFlagManager {
     internal static bool CheckModDesyncsBeforeLoadSave(SaveSlotUIButton slotButtonInstance) {
         if (startGameConfirmed)
             return true;
-        
+
         int slotIndex = slotButtonInstance.index;
 
         int Missing = slotDesyncTracker[slotIndex, (int)Desyncs.Missing].Count;
@@ -117,12 +117,12 @@ public class CustomFlagManager {
         inGame = true;
         if (insertedFlagCount > 0)
             RemoveCustomFlags();
-        
+
         if (saveModMetaDataList[slotIndex] != null)
             foreach (var modData in saveModMetaDataList[slotIndex].Values)
                 if (allClassInstances.TryGetValue(modData.guid, out var instance))
                     instance._enabled = true;
-        
+
         Log.Debug(String_InsertCustomFlags_Begin);
 
         for (int i = allClassInstances.Count - 1; i >= 0; i--) {
@@ -159,19 +159,19 @@ public class CustomFlagManager {
     internal static string InsertModListBeforeBinarySerialization(string? meta) {
         if (meta == null)
             return meta!;
-        
+
         SaveSlotModMetaData modMetaData = new();
 
         foreach (var instance in allClassInstances.Values) {
             if (instance.enabled)
                 modMetaData.modList.Add(instance.modData);
         }
-        
+
         if (modMetaData.modList.Count <= 1) {
             Log.Debug(meta);
             return meta;
         }
-        
+
         string modMetaDataString = JsonUtils.Serialize(modMetaData);
 
         modMetaDataString = modMetaDataString.Remove(0, 1);
@@ -225,7 +225,7 @@ public class CustomFlagManager {
     internal string guid => modData.guid;
     internal string version => modData.version;
     internal int flagCount => flags.Count;
-    
+
     public CustomFlagManager(BaseUnityPlugin owner, bool enabled = true, string url = "") {
         this._enabled = enabled;
         this._flags = new();

@@ -108,7 +108,7 @@ internal class PatchesCustomFlagManager {
             return code;
         }
     }
-    
+
     public class NewSaveFormat { // Save format used after 2024/07/18 patch
         [HarmonyPatch(typeof(GameFlagManager), "FlagsToBinary")]
         [HarmonyTranspiler]

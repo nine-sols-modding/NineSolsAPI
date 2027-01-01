@@ -78,14 +78,14 @@ public class NineSolsAPICore : BaseUnityPlugin {
             harmony = new Harmony($"harmony-auto-{(object)Guid.NewGuid()}");
             harmony.PatchAll(typeof(Patches.Patches));
             harmony.PatchAll(typeof(Patches.SteamAPI));
-            
+
             if (GameVersions.IsVersion(GameVersions.SpeedrunPatch)) {
                 harmony.PatchAll(typeof(Patches.PatchesSpeedrunpatch));
                 Patches.PatchesCustomFlagManager.PatchOldSaveFormat(harmony);
             }
             else
                 Patches.PatchesCustomFlagManager.PatchNewSaveFormat(harmony);
-            
+
             customFlagManager = new(Instance, true, "https://github.com/nine-sols-modding/NineSolsAPI");
 
         } catch (Exception e) {

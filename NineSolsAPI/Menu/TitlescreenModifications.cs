@@ -37,7 +37,7 @@ internal class TitlescreenModifications {
 
         modList.Load();
 
-        /*  
+        /*
         group = CreateUiControlGroup();
         button = CreateOptionsButton();
         button.clickToShowGroup = group;
@@ -123,7 +123,7 @@ internal class TitleScreenModList {
     private static readonly string String_modList_GameObject_Label_Text = "Mod List";
     private static readonly string String_URLConfirm = "Open the download page of {0}?\n({1})";
     private static readonly string String_transpilerFailedWarningLabel_Text = "An error occured where the save file mod list metadata can't be read/written. Check the console for more details. Proceed at your own risk!";
-    
+
     private static int saveSlotCount => CustomFlagManager.saveSlotCount;
 
     internal TitleScreenModList() {
@@ -133,14 +133,14 @@ internal class TitleScreenModList {
 
     private bool modListLoaded = false;
     internal bool transpilerFailed = false;
-    
+
     private Dictionary<string, GameObject>[] modButtons = new Dictionary<string, GameObject>[saveSlotCount];
 
     private GameObject modList_GameObject = null!;
     private GameObject buttonClone = null!;
     private GameObject modList_GameObject_saveIndexLabel = null!;
     private GameObject transpilerFailedWarningLabel = null!;
-    
+
     private void LoadModList() {
         var SavePanel_BackButton = GameObject.Find("MenuLogic/MainMenuLogic/Providers/StartGame SaveSlotPanel/SavePanel_BackButton");
         buttonClone = ObjectUtils.InstantiateAutoReference(SavePanel_BackButton, modList_GameObject.transform.Find("Viewport/Content"), false);
@@ -231,14 +231,14 @@ internal class TitleScreenModList {
     public void Load() {
         if (!NineSolsAPICore.EnableSaveSlotModList) return;
         Unload();
-        
+
         // Mod list window
         GameObject ScrollView = GameObject.Find("/MenuLogic").transform.Find("Scroll View").gameObject;
 
         modList_GameObject = ObjectUtils.InstantiateAutoReference(ScrollView, GameObject.Find("/MenuLogic/MainMenuLogic/Providers/StartGame SaveSlotPanel").transform, false);
         modList_GameObject.SetActive(true);
         modList_GameObject.name = "modList_GameObject";
-        
+
         GameObject.Destroy(modList_GameObject.transform.Find("Viewport/Content/ButtonCandidate1").gameObject);
         GameObject.Destroy(modList_GameObject.transform.Find("Viewport/Content/ButtonCandidate2").gameObject);
         var modList_GameObject_LayoutElement = modList_GameObject.AddComponent<LayoutElement>();
@@ -256,7 +256,7 @@ internal class TitleScreenModList {
         modList_GameObject_Label_Text.font = GameObject.Find("/MenuLogic/MainMenuLogic/Providers/StartGame SaveSlotPanel/Title Text").GetComponent<TextMeshProUGUI>().font;
         modList_GameObject_Label_Text.alignment = TextAlignmentOptions.Center;
         modList_GameObject_Label_Text.fontSize = 32;
-        
+
         var modList_GameObject_Label_RectTransform = modList_GameObject_Label.GetComponent<RectTransform>();
         modList_GameObject_Label_RectTransform.localScale = new Vector3(1, 1, 1);
         modList_GameObject_Label_RectTransform.anchoredPosition = new Vector2(0, 340);
